@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import Searchbar from "./components/Searchbar";
+import Sidebar from "@/components/Sidebar";
+import Searchbar from "@/components/Searchbar";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],

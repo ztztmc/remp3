@@ -15,7 +15,7 @@ import {
   SkipForward,
   SkipBack,
 } from "lucide-react";
-import WaveTimeline from "./components/WaveTimeline";
+import WaveTimeline from "@/components/WaveTimeline";
 
 type AudioTrack = {
   id: number;
