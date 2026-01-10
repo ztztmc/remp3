@@ -349,7 +349,7 @@ export default function Home() {
 
             <button
               onClick={() => deleteTrack(menuState.trackId)}
-              className="cursor-pointer w-full flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-400 hover:bg-[#323335] transition-colors"
+              className="cursor-pointer w-full flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-400 hover:bg-red-600/25 transition-colors"
             >
               <Trash2 className="w-[17.5px] h-[17.5px]" />
               Delete
@@ -365,7 +365,7 @@ export default function Home() {
         </p>
 
         {currentIndex !== null && tracks[currentIndex] && (
-          <div className="fixed bottom-4 left-60 right-4 h-28 bg-[#202020] rounded-3xl shadow-xl flex items-center px-6 gap-6">
+          <div className="fixed bottom-5 left-60 right-5 h-25 bg-[#202020] rounded-3xl shadow-xl flex items-center px-5 gap-6">
             <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#37393B]">
               {tracks[currentIndex].cover ? (
                 <img
@@ -383,12 +383,20 @@ export default function Home() {
               <p className="font-medium truncate">
                 {tracks[currentIndex].title}
               </p>
-              <p className="text-sm truncate">{tracks[currentIndex].artist}</p>
+              <p className="text-sm text-neutral-400 truncate">
+                {tracks[currentIndex].artist}
+              </p>
             </div>
 
             <div className="flex items-center gap-6 mx-auto">
               <button onClick={playPrev} className="cursor-pointer">
-                <SkipBack className="text-white/80" />
+                <Image
+                  src="/icons/skip-previous.svg"
+                  alt="Skip previous icon"
+                  width={40}
+                  height={40}
+                  className="inline-block -mr-px"
+                />
               </button>
 
               <button
@@ -402,7 +410,7 @@ export default function Home() {
                     setIsPlaying(true);
                   }
                 }}
-                className="cursor-pointer w-12 h-12 rounded-full bg-neutral-700 flex items-center justify-center shadow-lg"
+                className="cursor-pointer w-16 h-16 rounded-2xl bg-neutral-700 hover:bg-neutral-700/80 flex items-center justify-center transition-colors"
               >
                 {isPlaying ? (
                   <Pause fill="currentColor" />
@@ -412,7 +420,13 @@ export default function Home() {
               </button>
 
               <button onClick={playNext} className="cursor-pointer">
-                <SkipForward className="text-white/80" />
+                <Image
+                  src="/icons/skip-next.svg"
+                  alt="Skip next icon"
+                  width={40}
+                  height={40}
+                  className="inline-block -mr-px"
+                />
               </button>
             </div>
 
