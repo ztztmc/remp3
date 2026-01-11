@@ -28,7 +28,8 @@ export default function WaveTimeline({
       lastTime.current = now;
 
       const pad = 10 * dpr;
-      const w = canvas.clientWidth * dpr;
+      const w = canvas.clientWidth * dpr - pad * 2;
+
       const h = canvas.clientHeight * dpr;
       canvas.width = w;
       canvas.height = h;
@@ -36,28 +37,30 @@ export default function WaveTimeline({
       ctx.clearRect(0, 0, w, h);
 
       const center = h / 2;
-      const baseAmp = h * 0.22;
+      const baseAmp = h * 0.35;
       const wavelength = 40 * dpr;
       const fadeWidth = 30 * dpr;
 
+      // Smoothly ease wave in/out
       const targetAmp = isPlaying ? baseAmp : 0;
       displayAmp.current += (targetAmp - displayAmp.current) * 0.08;
 
+      // Phase update (frame-rate independent)
       const speed = 80; // pixels per second
       phase.current += speed * dt;
 
-      const drawWidth = w - pad * 2;
-      const playX = pad + drawWidth * progress;
+      const playX = pad + w * progress;
 
       ctx.lineWidth = 2 * dpr;
       ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+      ctx.strokeStyle = "#fff";
+
       ctx.beginPath();
       ctx.moveTo(playX, center);
-      ctx.lineTo(w - pad, center);
+      ctx.lineTo(w + pad, center);
+
       ctx.stroke();
 
-      ctx.strokeStyle = "#fff";
       ctx.beginPath();
       for (let x = pad; x < playX; x++) {
         const fade = Math.min((playX - x) / fadeWidth, 1);
@@ -72,18 +75,9 @@ export default function WaveTimeline({
       }
       ctx.stroke();
 
-      const thumbW = 6 * dpr;
-      const thumbH = 20 * dpr;
-
-      ctx.fillStyle = "#fff";
       ctx.beginPath();
-      ctx.roundRect(
-        playX - thumbW / 2,
-        center - thumbH / 2,
-        thumbW,
-        thumbH,
-        999
-      );
+      ctx.arc(playX, center, 5 * dpr, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
       ctx.fill();
 
       raf = requestAnimationFrame(draw);
@@ -95,10 +89,8 @@ export default function WaveTimeline({
 
   const seekFromEvent = (e: React.PointerEvent) => {
     const rect = canvasRef.current!.getBoundingClientRect();
-    const pad = 10;
-    const x = e.clientX - rect.left - pad;
-    const drawWidth = rect.width - pad * 2;
-    const pct = x / drawWidth;
+    const x = e.clientX - rect.left - 10;
+    const pct = x / (rect.width - 20);
 
     onSeek(Math.min(Math.max(pct, 0), 1) * 100);
   };
@@ -106,7 +98,7 @@ export default function WaveTimeline({
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-5 cursor-pointer"
+      className="w-full h-3 cursor-pointer"
       onPointerDown={(e) => {
         setDragging(true);
         seekFromEvent(e);
