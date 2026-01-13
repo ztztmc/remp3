@@ -7,10 +7,6 @@ Local-first web-based music player. Add mp3 files from your device then play the
 - [Next.js](https://nextjs.org)
 - [TailwindCSS](https://tailwindcss.com/)
 
-## Design
-
-- [Material 3 Expressive](https://m3.material.io/)
-
 ## Run locally
 
 Clone this repo, then run the server:

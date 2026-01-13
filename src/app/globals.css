@@ -1,11 +1,27 @@
 @import "tailwindcss";
 
-@keyframes wave {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@theme {
+  --color-foreground: #0A0A0A;
+  --color-primary: #EDEDED;
+  --color-secondary: #1A1A1A;
+  --color-hover: #121212;
+  --color-muted: #A1A1A1;
+  --color-border: #2E2E2E;
 }
 
-.animate-wave {
-  background-size: 200% 100%;
-  animation: wave 1.5s linear infinite;
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 999px;
+  background: rgb(200 200 200);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 999px;
+  background: rgb(200 200 200);
+  border: none;
 }

@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Google_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Searchbar from "@/components/Searchbar";
 
-const googleSans = Google_Sans({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  fallback: ["Arial", "sans-serif"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -28,6 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
+import { AudioProvider } from "@/context/AudioProvider";
+import { PlaylistProvider } from "@/context/PlaylistContext";
+import PlayerBar from "@/components/player/PlayerBar";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,15 +46,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${googleSans.className} antialiased bg-[#181818] text-neutral-200 select-none`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-primary select-none`}
       >
-        <div className="flex h-screen">
-          <Sidebar />
-          <main className="ml-60 flex-1 overflow-y-auto pr-6 py-4">
-            <Searchbar />
-            {children}
-          </main>
-        </div>
+        <AudioProvider>
+          <PlaylistProvider>
+            <div className="flex h-screen">
+              <Sidebar />
+              <main className="ml-65 flex-1 overflow-y-auto pr-6 py-4 pb-32">
+                <Searchbar />
+                {children}
+              </main>
+              <PlayerBar />
+            </div>
+          </PlaylistProvider>
+        </AudioProvider>
       </body>
     </html>
   );
